@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de Gostei</title>
+</head>
+<body>
+
+  <h2 id="contador">Total de cliques: 0</h2>
+
+  <button id="botao">Gostei 👍</button>
+
+  <script>
+    // Variável (armazenando número de cliques)
+    let cliques = 0;
+
+    // Selecionando elementos do DOM
+    const contador = document.getElementById("contador");
+    const botao = document.getElementById("botao");
+
+    // Evento de clique
+    botao.addEventListener("click", function() {
+      
+      // Operador de incremento
+      cliques++;
+
+      // Alterando conteúdo na tela
+      contador.textContent = "Total de cliques: " + cliques;
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Votação da Turma</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🗳️ Votação da Turma</h1>
+
+    <button onclick="votar('A')">Candidato A</button>
+    <button onclick="votar('B')">Candidato B</button>
+    <button onclick="votar('C')">Candidato C</button>
+
+    <div class="resultado">
+        <p>A: <span id="votosA">0</span> votos</p>
+        <p>B: <span id="votosB">0</span> votos</p>
+        <p>C: <span id="votosC">0</span> votos</p>
+    </div>
+
+    <button onclick="mostrarVencedor()">Ver Resultado</button>
+
+    <h2 id="resultadoFinal"></h2>
+
+    <script>
+        // variáveis
+        let votosA = 0;
+        let votosB = 0;
+        let votosC = 0;
+
+        // função de votação
+        function votar(candidato) {
+            if (candidato === 'A') {
+                votosA++;
+                document.getElementById("votosA").textContent = votosA;
+            } 
+            else if (candidato === 'B') {
+                votosB++;
+                document.getElementById("votosB").textContent = votosB;
+            } 
+            else if (candidato === 'C') {
+                votosC++;
+                document.getElementById("votosC").textContent = votosC;
+            }
+        }
+
+        // função para mostrar o vencedor
+        function mostrarVencedor() {
+            let resultado = document.getElementById("resultadoFinal");
+
+            if (votosA > votosB && votosA > votosC) {
+                resultado.textContent = "🏆 Candidato A está ganhando!";
+            } 
+            else if (votosB > votosA && votosB > votosC) {
+                resultado.textContent = "🏆 Candidato B está ganhando!";
+            } 
+            else if (votosC > votosA && votosC > votosB) {
+                resultado.textContent = "🏆 Candidato C está ganhando!";
+            } 
+            else {
+                resultado.textContent = "⚖️ Empate!";
+            }
+        }
+    </script>
+
+</body>
+</html>

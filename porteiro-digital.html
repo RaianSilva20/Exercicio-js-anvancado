@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Porteiro Digital</title>
+</head>
+<body>
+
+  <h2>Porteiro Digital </h2>
+
+  <input type="number" id="idade" placeholder="Digite sua idade">
+
+  <button id="verificar">Verificar</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    const inputIdade = document.getElementById("idade");
+    const botao = document.getElementById("verificar");
+    const resultado = document.getElementById("resultado");
+
+    botao.addEventListener("click", function() {
+      
+      let idade = Number(inputIdade.value);
+
+      // Condicional
+      if (idade >= 18) {
+        resultado.textContent = "Entrada permitida";
+        resultado.style.color = "green";
+      } else {
+        resultado.textContent = "Entrada proibida";
+        resultado.style.color = "red";
+      }
+
+    });
+  </script>
+
+</body>
+</html>

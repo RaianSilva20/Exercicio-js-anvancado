@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Professor Automatizado</title>
+</head>
+<body>
+
+  <h2>Professor Automatizado </h2>
+
+  <input type="number" id="nota1" placeholder="Primeira nota">
+  <input type="number" id="nota2" placeholder="Segunda nota">
+
+  <button id="verificar">Calcular Média</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    const nota1 = document.getElementById("nota1");
+    const nota2 = document.getElementById("nota2");
+    const botao = document.getElementById("verificar");
+    const resultado = document.getElementById("resultado");
+
+    function calcularMedia(n1, n2) {
+      return (n1 + n2) / 2;
+    }
+
+    function verificarSituacao(media) {
+      if (media >= 7) {
+        return { texto: "Aprovado", cor: "green" };
+      } else if (media >= 5) {
+        return { texto: "Recuperação", cor: "orange" };
+      } else {
+        return { texto: "Reprovado", cor: "red" };
+      }
+    }
+
+    botao.addEventListener("click", function() {
+
+      let n1 = Number(nota1.value);
+      let n2 = Number(nota2.value);
+
+      // Validação
+      if (isNaN(n1) || isNaN(n2)) {
+        resultado.textContent = "Digite notas válidas!";
+        resultado.style.color = "black";
+        return;
+      }
+
+      if (n1 < 0 || n2 < 0 || n1 > 10 || n2 > 10) {
+        resultado.textContent = "As notas devem estar entre 0 e 10!";
+        resultado.style.color = "black";
+        return;
+      }
+
+      let media = calcularMedia(n1, n2);
+
+      let situacao = verificarSituacao(media);
+
+      resultado.textContent = `Média: ${media.toFixed(1)} - ${situacao.texto}`;
+      resultado.style.color = situacao.cor;
+
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro Completo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .erro {
+            color: red;
+            font-size: 13px;
+            margin-top: -5px;
+        }
+
+        .sucesso {
+            color: green;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .inputErro {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📋 Cadastro Completo</h1>
+
+    <form id="formCadastro">
+
+        <div>
+            <input type="text" id="nome" placeholder="Nome">
+            <div id="erroNome" class="erro"></div>
+        </div>
+
+        <div>
+            <input type="text" id="email" placeholder="Email">
+            <div id="erroEmail" class="erro"></div>
+        </div>
+
+        <div>
+            <input type="number" id="idade" placeholder="Idade">
+            <div id="erroIdade" class="erro"></div>
+        </div>
+
+        <div>
+            <input type="password" id="senha" placeholder="Senha">
+            <div id="erroSenha" class="erro"></div>
+        </div>
+
+        <div>
+            <input type="password" id="confirmarSenha" placeholder="Confirmar Senha">
+            <div id="erroConfirmarSenha" class="erro"></div>
+        </div>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+    <div id="mensagemFinal"></div>
+
+    <script>
+        let form = document.getElementById("formCadastro");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // pegando valores
+            let nome = document.getElementById("nome");
+            let email = document.getElementById("email");
+            let idade = document.getElementById("idade");
+            let senha = document.getElementById("senha");
+            let confirmarSenha = document.getElementById("confirmarSenha");
+
+            // mensagens de erro
+            let erroNome = document.getElementById("erroNome");
+            let erroEmail = document.getElementById("erroEmail");
+            let erroIdade = document.getElementById("erroIdade");
+            let erroSenha = document.getElementById("erroSenha");
+            let erroConfirmarSenha = document.getElementById("erroConfirmarSenha");
+            let mensagemFinal = document.getElementById("mensagemFinal");
+
+            // limpar erros
+            erroNome.textContent = "";
+            erroEmail.textContent = "";
+            erroIdade.textContent = "";
+            erroSenha.textContent = "";
+            erroConfirmarSenha.textContent = "";
+            mensagemFinal.textContent = "";
+
+            nome.classList.remove("inputErro");
+            email.classList.remove("inputErro");
+            idade.classList.remove("inputErro");
+            senha.classList.remove("inputErro");
+            confirmarSenha.classList.remove("inputErro");
+
+            let valido = true;
+
+            // função de erro
+            function mostrarErro(input, erroElemento, mensagem) {
+                erroElemento.textContent = mensagem;
+                input.classList.add("inputErro");
+                valido = false;
+            }
+
+            // validações
+            if (nome.value === "") {
+                mostrarErro(nome, erroNome, "Nome obrigatório");
+            }
+
+            if (!email.value.includes("@")) {
+                mostrarErro(email, erroEmail, "Email inválido");
+            }
+
+            if (idade.value === "" || idade.value < 18) {
+                mostrarErro(idade, erroIdade, "Idade deve ser 18+");
+            }
+
+            if (senha.value.length < 8) {
+                mostrarErro(senha, erroSenha, "Senha mínimo 8 caracteres");
+            }
+
+            if (confirmarSenha.value !== senha.value || confirmarSenha.value === "") {
+                mostrarErro(confirmarSenha, erroConfirmarSenha, "Senhas não coincidem");
+            }
+
+            // sucesso
+            if (valido) {
+                mensagemFinal.textContent = "✅ Cadastro realizado com sucesso!";
+                mensagemFinal.className = "sucesso";
+
+                form.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
